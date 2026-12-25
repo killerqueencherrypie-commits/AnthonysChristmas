@@ -17,7 +17,7 @@
         </div>
         <div class="hud-pill">
           <span class="hud-key">SHIFT</span>
-          <span id="hud-shift" class="hud-val">1/2</span>
+          <span id="hud-shift" class="hud-val">1/3</span>
         </div>
         <div class="hud-pill">
           <span class="hud-key">DELIVERED</span>
@@ -49,29 +49,29 @@
     <main id="stage">
       <canvas id="gameCanvas" width="960" height="576"></canvas>
 
-      <!-- Floating Funny Toast Message -->
+      <!-- Floating Toast Message -->
       <div id="toast" class="toast hidden"></div>
 
       <!-- Start Screen Overlay -->
       <section id="screen-start" class="overlay">
         <div class="panel hero-panel">
-          <div class="badge">GALACTIC EXPRESS • INTERNAL MEMO</div>
+          <div class="badge">GALACTIC EXPRESS • GIFT EDITION</div>
           <h1 class="game-title">SPACE DELIVERY</h1>
-          <p class="subtitle">Two idiots. One spaceship. Extremely important packages.</p>
+          <p class="subtitle">Anthony & Layan on a tiny cosmic delivery run.</p>
 
           <div class="character-preview">
             <div class="mini-card">
               <div class="swatch anthony-swatch"></div>
               <div>
                 <strong>Anthony</strong>
-                <span>Player • Blue Hoodie • Suspiciously Nice Mustache</span>
+                <span>Player • Blue Hoodie • Best Mustache</span>
               </div>
             </div>
             <div class="mini-card">
               <div class="swatch layan-swatch"></div>
               <div>
                 <strong>Layan</strong>
-                <span>Co-Pilot • Lavender Fit • Follows Smoothly</span>
+                <span>Co-Pilot • Lavender Fit • Always Beside You</span>
               </div>
             </div>
           </div>
@@ -82,7 +82,7 @@
             <span><kbd>R</kbd> Restart Shift</span>
           </div>
 
-          <button id="btn-start" class="btn btn-mint">CLOCK IN (SHIFT 1)</button>
+          <button id="btn-start" class="btn btn-mint">START SHIFT 1</button>
         </div>
       </section>
 
@@ -90,10 +90,10 @@
       <section id="screen-shift-complete" class="overlay hidden">
         <div class="panel">
           <div class="badge mint-badge">SHIFT COMPLETE</div>
-          <h2 id="sc-title" class="panel-title">The Training Disaster: Survived!</h2>
-          <p id="sc-review" class="panel-review">"Delivery successful. Nobody knows how."</p>
+          <h2 id="sc-title" class="panel-title">Shift Done!</h2>
+          <p id="sc-review" class="panel-review">"Every package made it safely."</p>
 
-          <div class="stats-grid">
+          <div class="stats-grid two-col">
             <div class="stat-box">
               <span class="stat-label">Packages</span>
               <span id="sc-delivered" class="stat-val">3/3</span>
@@ -102,14 +102,10 @@
               <span class="stat-label">Credits</span>
               <span id="sc-credits" class="stat-val yellow">0¢</span>
             </div>
-            <div class="stat-box">
-              <span class="stat-label">Alien Bonks</span>
-              <span id="sc-hits" class="stat-val pink">0</span>
-            </div>
           </div>
 
           <div class="btn-row">
-            <button id="btn-next-shift" class="btn btn-mint">START SHIFT 2 →</button>
+            <button id="btn-next-shift" class="btn btn-mint">START NEXT SHIFT →</button>
           </div>
         </div>
       </section>
@@ -117,28 +113,22 @@
       <!-- Final Ending Overlay -->
       <section id="screen-ending" class="overlay hidden">
         <div class="panel">
-          <div class="badge yellow-badge">HR NOTICE • PROMOTION?</div>
-          <h2 class="panel-title">CONGRATULATIONS!</h2>
+          <div class="badge yellow-badge">ALL 3 SHIFTS COMPLETE</div>
+          <h2 class="panel-title">Happy Delivery, Anthony!</h2>
           <p class="panel-review">
-            You are now officially Galactic Express's least-unqualified employees.
+            You finished all three shifts. Love you to the moon and back.
           </p>
 
-          <div class="stats-grid">
+          <div class="stats-grid two-col">
             <div class="stat-box">
               <span class="stat-label">Total Delivered</span>
-              <span id="end-delivered" class="stat-val">6/6</span>
+              <span id="end-delivered" class="stat-val">9/9</span>
             </div>
             <div class="stat-box">
               <span class="stat-label">Total Credits</span>
               <span id="end-credits" class="stat-val yellow">0¢</span>
             </div>
-            <div class="stat-box">
-              <span class="stat-label">Alien Bonks</span>
-              <span id="end-hits" class="stat-val pink">0</span>
-            </div>
           </div>
-
-          <p id="end-footnote" class="footnote"></p>
 
           <div class="btn-row">
             <button id="btn-replay" class="btn btn-pink">PLAY AGAIN</button>
