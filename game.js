@@ -1,5 +1,5 @@
 /* ============================================================================
-   SPACE DELIVERY — Wholesome Gift Edition
+   SPACE DELIVERY — Simple & Sweet Gift Edition
    ============================================================================ */
 
 (() => {
@@ -108,82 +108,79 @@
   };
 
   const WRONG_MESSAGES = [
-    "Almost! Try the other planet.",
-    "Wrong stop, still cute.",
-    "Check the tag and try again."
+    "Not this stop — try the glowing station.",
+    "Try the other station."
   ];
 
   const REBOOT_MESSAGES = [
-    "Quick ship reboot! Back at the dock. (-25¢)",
-    "Shaking off the stardust! Back at the dock. (-25¢)"
+    "Back at the dock with full hearts.",
+    "Starting fresh at the dock."
   ];
 
   const LEVELS = [
     {
       id: 1,
-      name: "Shift 1: Morning Treats",
+      name: "Shift 1: Morning Delivery",
+      nextMessage: "Great job! Every package made it safely. Ready for Shift 2?",
       theme: { floor: "#211E44", tileAlt: "#26224D", border: "#4A4278", planetA: "#FF77A8", planetB: "#7FC8FF" },
       playerStart: { x: 110, y: 288 },
       shipPos: { x: 56, y: 288 },
       obstacles: [
         { x: 250, y: 150, w: 68, h: 48, type: "rock" },
         { x: 560, y: 380, w: 74, h: 52, type: "crate" },
-        { x: 430, y: 250, w: 60, h: 52, type: "sign", label: "GOOD\nVIBES" },
+        { x: 430, y: 250, w: 60, h: 52, type: "sign", label: "MOON\nLANE" },
         { x: 690, y: 150, w: 64, h: 48, type: "rock" }
       ],
       packages: [
         {
-          id: "warm-hug",
-          name: "Warm Hug in a Box",
-          shortName: "Warm Hug",
+          id: "warm-flowers",
+          name: "Fresh Bouquet",
+          shortName: "Bouquet",
           color: "#FF77A8",
           accent: "#FFE1EC",
           x: 205, y: 120,
-          targetStation: "moon-base",
-          pickupMsg: "Extra cozy and ready to deliver.",
-          deliveryMsg: "Moon Base feels much warmer now. +150¢"
+          targetStation: "moon-harbor",
+          pickupMsg: "Picked up Fresh Bouquet. Deliver to Moon Harbor.",
+          deliveryMsg: "Delivered to Moon Harbor! +150¢"
         },
         {
           id: "fresh-cookies",
-          name: "Warm Chocolate Cookies",
+          name: "Warm Cookies",
           shortName: "Cookies",
           color: "#FFD76D",
           accent: "#FFF3CC",
           x: 215, y: 455,
-          targetStation: "snack-planet",
-          pickupMsg: "Still slightly warm from the oven.",
-          deliveryMsg: "Snack Planet loved every crumb. +150¢"
+          targetStation: "star-garden",
+          pickupMsg: "Picked up Warm Cookies. Deliver to Star Garden.",
+          deliveryMsg: "Delivered to Star Garden! +150¢"
         },
         {
           id: "pocket-star",
-          name: "Pocket Starlight",
-          shortName: "Starlight",
+          name: "Star Lantern",
+          shortName: "Lantern",
           color: "#7FC8FF",
           accent: "#E3F4FF",
           x: 505, y: 135,
-          targetStation: "void-mall",
-          pickupMsg: "Glows softly in your hands.",
-          deliveryMsg: "Void Mall is sparkling. +200¢"
+          targetStation: "cloud-cafe",
+          pickupMsg: "Picked up Star Lantern. Deliver to Cloud Cafe.",
+          deliveryMsg: "Delivered to Cloud Cafe! +200¢"
         }
       ],
       stations: [
-        { id: "moon-base", name: "Moon Base", x: 825, y: 115, color: "#FF77A8", icon: "♥" },
-        { id: "snack-planet", name: "Snack Planet", x: 825, y: 290, color: "#FFD76D", icon: "★" },
-        { id: "void-mall", name: "Void Mall", x: 825, y: 465, color: "#7FC8FF", icon: "✦" }
+        { id: "moon-harbor", name: "Moon Harbor", x: 825, y: 115, color: "#FF77A8", icon: "♥" },
+        { id: "star-garden", name: "Star Garden", x: 825, y: 290, color: "#FFD76D", icon: "★" },
+        { id: "cloud-cafe", name: "Cloud Cafe", x: 825, y: 465, color: "#7FC8FF", icon: "✦" }
       ],
       aliens: [
         { x: 350, y: 140, vx: 0, vy: 95, color: "#77E5C1", name: "Blorb" },
-        { x: 610, y: 260, vx: 105, vy: 0, color: "#FF77A8", name: "Splat" },
-        { x: 460, y: 440, vx: 0, vy: -90, color: "#FFD76D", name: "Niblet" }
-      ],
-      reviews: [
-        "Sweet deliveries all around!",
-        "Shift 1 complete — great teamwork."
+        { x: 610, y: 260, vx: 105, vy: 0, color: "#FF77A8", name: "Pip" },
+        { x: 460, y: 440, vx: 0, vy: -90, color: "#FFD76D", name: "Sunny" }
       ]
     },
     {
       id: 2,
-      name: "Shift 2: Cozy Detour",
+      name: "Shift 2: Afternoon Route",
+      nextMessage: "Wonderful teamwork! One last shift to go.",
       theme: { floor: "#1D2240", tileAlt: "#23294D", border: "#556099", planetA: "#FFD76D", planetB: "#77E5C1" },
       playerStart: { x: 105, y: 465 },
       shipPos: { x: 56, y: 465 },
@@ -191,122 +188,116 @@
         { x: 220, y: 260, w: 66, h: 66, type: "crate" },
         { x: 380, y: 120, w: 72, h: 50, type: "rock" },
         { x: 430, y: 340, w: 80, h: 54, type: "rock" },
-        { x: 610, y: 215, w: 62, h: 56, type: "sign", label: "COZY\nLANE" },
+        { x: 610, y: 215, w: 62, h: 56, type: "sign", label: "COZY\nWAY" },
         { x: 610, y: 410, w: 70, h: 50, type: "crate" },
         { x: 330, y: 455, w: 58, h: 48, type: "rock" }
       ],
       packages: [
         {
           id: "blanket-roll",
-          name: "Soft Blanket Roll",
-          shortName: "Blanket Roll",
-          color: "#9B7EDE",
-          accent: "#EDE4FF",
+          name: "Soft Blanket",
+          shortName: "Blanket",
+          color: "#FF77A8",
+          accent: "#FFE4EE",
           x: 155, y: 120,
-          targetStation: "cafe-nebula",
-          pickupMsg: "Maximum snuggle rating.",
-          deliveryMsg: "Cafe Nebula saved a seat for you. +200¢"
+          targetStation: "sun-cove",
+          pickupMsg: "Picked up Soft Blanket. Deliver to Sun Cove.",
+          deliveryMsg: "Delivered to Sun Cove! +200¢"
         },
         {
-          id: "chess-trophy",
-          name: "Mini Chess Trophy",
-          shortName: "Chess Trophy",
+          id: "herbal-tea",
+          name: "Tea Box",
+          shortName: "Tea Box",
           color: "#77E5C1",
           accent: "#E0FFF4",
           x: 525, y: 110,
-          targetStation: "bureau-planet",
-          pickupMsg: "A tiny win for your shelf.",
-          deliveryMsg: "Bureau Planet applauded your endgame. +200¢"
+          targetStation: "sky-bakery",
+          pickupMsg: "Picked up Tea Box. Deliver to Sky Bakery.",
+          deliveryMsg: "Delivered to Sky Bakery! +200¢"
         },
         {
-          id: "match-socks",
-          name: "Matching Cozy Socks",
-          shortName: "Cozy Socks",
-          color: "#FF77A8",
-          accent: "#FFE4EE",
+          id: "framed-photo",
+          name: "Framed Photo",
+          shortName: "Photo",
+          color: "#9B7EDE",
+          accent: "#EDE4FF",
           x: 530, y: 475,
-          targetStation: "laundry-ring",
-          pickupMsg: "Never lost, always paired.",
-          deliveryMsg: "Laundry Ring is thrilled. +250¢"
+          targetStation: "rose-pier",
+          pickupMsg: "Picked up Framed Photo. Deliver to Rose Pier.",
+          deliveryMsg: "Delivered to Rose Pier! +250¢"
         }
       ],
       stations: [
-        { id: "cafe-nebula", name: "Cafe Nebula", x: 825, y: 115, color: "#9B7EDE", icon: "☕" },
-        { id: "bureau-planet", name: "Bureau Planet", x: 825, y: 290, color: "#77E5C1", icon: "♛" },
-        { id: "laundry-ring", name: "Laundry Ring", x: 825, y: 465, color: "#FF77A8", icon: "♥" }
+        { id: "sun-cove", name: "Sun Cove", x: 825, y: 115, color: "#FF77A8", icon: "☀" },
+        { id: "sky-bakery", name: "Sky Bakery", x: 825, y: 290, color: "#77E5C1", icon: "☕" },
+        { id: "rose-pier", name: "Rose Pier", x: 825, y: 465, color: "#9B7EDE", icon: "♥" }
       ],
       aliens: [
-        { x: 290, y: 170, vx: 130, vy: 0, color: "#FF77A8", name: "Zorp" },
-        { x: 350, y: 310, vx: 0, vy: 135, color: "#77E5C1", name: "Goop" },
-        { x: 540, y: 290, vx: 145, vy: 0, color: "#FFD76D", name: "Beeps" },
-        { x: 705, y: 190, vx: 0, vy: -140, color: "#B57BFF", name: "Wobble" }
-      ],
-      reviews: [
-        "Two shifts down — one more to go!",
-        "Smooth flying, Anthony & Layan."
+        { x: 290, y: 170, vx: 130, vy: 0, color: "#FF77A8", name: "Momo" },
+        { x: 350, y: 310, vx: 0, vy: 135, color: "#77E5C1", name: "Dew" },
+        { x: 540, y: 290, vx: 145, vy: 0, color: "#FFD76D", name: "Dot" },
+        { x: 705, y: 190, vx: 0, vy: -140, color: "#B57BFF", name: "Puff" }
       ]
     },
     {
       id: 3,
-      name: "Shift 3: Final Gift Run",
+      name: "Shift 3: Final Trip Home",
+      nextMessage: "All done!",
       theme: { floor: "#261B3B", tileAlt: "#2E2147", border: "#9E78D6", planetA: "#77E5C1", planetB: "#FF77A8" },
       playerStart: { x: 110, y: 120 },
       shipPos: { x: 56, y: 120 },
       obstacles: [
         { x: 240, y: 170, w: 72, h: 52, type: "rock" },
         { x: 260, y: 375, w: 76, h: 56, type: "crate" },
-        { x: 470, y: 205, w: 66, h: 56, type: "sign", label: "HOME\nSTRETCH" },
+        { x: 470, y: 205, w: 66, h: 56, type: "sign", label: "HOME\nSOON" },
         { x: 530, y: 390, w: 74, h: 54, type: "rock" },
         { x: 675, y: 130, w: 62, h: 50, type: "crate" }
       ],
       packages: [
         {
           id: "cinnamon-bun",
-          name: "Cinnamon Roll Cloud",
-          shortName: "Cinnamon Roll",
+          name: "Sweet Pastries",
+          shortName: "Pastries",
           color: "#FFD76D",
           accent: "#FFF7DF",
           x: 155, y: 455,
-          targetStation: "star-nursery",
-          pickupMsg: "Smells like a Sunday morning.",
-          deliveryMsg: "Star Nursery is smiling. +250¢"
+          targetStation: "peach-bay",
+          pickupMsg: "Picked up Sweet Pastries. Deliver to Peach Bay.",
+          deliveryMsg: "Delivered to Peach Bay! +250¢"
         },
         {
-          id: "high-five",
-          name: "One Giant High-Five",
-          shortName: "High-Five",
-          color: "#FF77A8",
-          accent: "#FFE4EE",
+          id: "warm-scarf",
+          name: "Blue Scarf",
+          shortName: "Scarf",
+          color: "#7FC8FF",
+          accent: "#E3F4FF",
           x: 410, y: 115,
-          targetStation: "comfy-outpost",
-          pickupMsg: "Aimed straight at your palm.",
-          deliveryMsg: "Comfy Outpost felt the clap. +250¢"
+          targetStation: "pearl-deck",
+          pickupMsg: "Picked up Blue Scarf. Deliver to Pearl Deck.",
+          deliveryMsg: "Delivered to Pearl Deck! +250¢"
         },
         {
           id: "love-note",
-          name: "Folded Love Note",
+          name: "Little Note",
           shortName: "Love Note",
-          color: "#77E5C1",
-          accent: "#E3FFF5",
+          color: "#FF77A8",
+          accent: "#FFE4EE",
           x: 645, y: 465,
-          targetStation: "nap-sector",
-          pickupMsg: "Sealed with a tiny heart.",
-          deliveryMsg: "Special delivery complete! +300¢"
+          targetStation: "home-port",
+          pickupMsg: "Picked up Little Note. Deliver to Home Port.",
+          deliveryMsg: "Delivered to Home Port! +300¢"
         }
       ],
       stations: [
-        { id: "star-nursery", name: "Star Nursery", x: 825, y: 115, color: "#FFD76D", icon: "✦" },
-        { id: "comfy-outpost", name: "Comfy Outpost", x: 825, y: 290, color: "#FF77A8", icon: "☕" },
-        { id: "nap-sector", name: "Nap Sector", x: 825, y: 465, color: "#77E5C1", icon: "♥" }
+        { id: "peach-bay", name: "Peach Bay", x: 825, y: 115, color: "#FFD76D", icon: "✦" },
+        { id: "pearl-deck", name: "Pearl Deck", x: 825, y: 290, color: "#7FC8FF", icon: "◆" },
+        { id: "home-port", name: "Home Port", x: 825, y: 465, color: "#FF77A8", icon: "♥" }
       ],
       aliens: [
-        { x: 340, y: 240, vx: 155, vy: 0, color: "#77E5C1", name: "Zoom" },
-        { x: 460, y: 440, vx: 0, vy: -155, color: "#FFD76D", name: "Puff" },
-        { x: 605, y: 275, vx: -150, vy: 0, color: "#FF77A8", name: "Boop" },
-        { x: 720, y: 360, vx: 0, vy: 160, color: "#7FC8FF", name: "Orbit" }
-      ],
-      reviews: [
-        "All three shifts completed!"
+        { x: 340, y: 240, vx: 155, vy: 0, color: "#77E5C1", name: "Zip" },
+        { x: 460, y: 440, vx: 0, vy: -155, color: "#FFD76D", name: "Bean" },
+        { x: 605, y: 275, vx: -150, vy: 0, color: "#FF77A8", name: "Lulu" },
+        { x: 720, y: 360, vx: 0, vy: 160, color: "#7FC8FF", name: "Star" }
       ]
     }
   ];
@@ -388,7 +379,7 @@
     ui.hud.classList.remove("hidden");
     ui.touchControls.classList.remove("hidden");
 
-    showToast(`${def.name} — Deliver all 3 packages!`);
+    showToast(`${def.name} — Deliver all 3 packages.`);
     updateHUD();
   }
 
@@ -472,7 +463,7 @@
 
           const reward =
             pkg.id === "love-note" ? 300 :
-            (pkg.id === "pocket-star" || pkg.id === "match-socks" || pkg.id === "cinnamon-bun" || pkg.id === "high-five") ? 250 :
+            (pkg.id === "pocket-star" || pkg.id === "framed-photo" || pkg.id === "cinnamon-bun" || pkg.id === "warm-scarf") ? 250 :
             150;
           state.credits += reward;
           state.shiftCredits += reward;
@@ -480,17 +471,17 @@
 
           spawnParticles(nearestStation.x, nearestStation.y, nearestStation.color, 22);
           Sound.deliver();
-          showToast(pkg.deliveryMsg, 3.2);
+          showToast(pkg.deliveryMsg, 3.0);
           updateHUD();
 
           if (state.packages.every(item => item.delivered)) {
-            setTimeout(completeShift, 700);
+            setTimeout(completeShift, 650);
           }
           return;
         } else {
           Sound.wrong();
           const msg = WRONG_MESSAGES[Math.floor(Math.random() * WRONG_MESSAGES.length)];
-          showToast(`${nearestStation.name}: "${msg}"`, 2.6);
+          showToast(`${nearestStation.name}: ${msg}`, 2.4);
           return;
         }
       }
@@ -513,7 +504,7 @@
         p.carrying = nearestPkg;
         spawnParticles(nearestPkg.x, nearestPkg.y, nearestPkg.color, 12);
         Sound.pickup();
-        showToast(`${nearestPkg.name} — ${nearestPkg.pickupMsg}`, 3.0);
+        showToast(nearestPkg.pickupMsg, 2.8);
         updateHUD();
       }
     }
@@ -544,10 +535,11 @@
 
     if (state.shiftIndex < LEVELS.length - 1) {
       state.mode = "shift-complete";
-      ui.scTitle.textContent = `${def.name} — Done!`;
-      ui.scReview.textContent = `"${def.reviews[Math.floor(Math.random() * def.reviews.length)]}"`;
+      ui.scTitle.textContent = `Shift ${state.shiftIndex + 1} Complete!`;
+      ui.scReview.textContent = def.nextMessage;
       ui.scDelivered.textContent = `${deliveredCount}/${state.packages.length}`;
       ui.scCredits.textContent = `${state.shiftCredits}¢`;
+      ui.btnNextShift.textContent = `START SHIFT ${state.shiftIndex + 2} →`;
       ui.screenShiftComplete.classList.remove("hidden");
     } else {
       state.mode = "ending";
@@ -672,9 +664,9 @@
 
         if (p.carrying) {
           dropCarriedPackageSafely(p.x, p.y);
-          showToast(`Oops! Dropped the package! (${p.hp} HP left)`, 2.2);
+          showToast(`Dropped the package! (${p.hp} hearts left)`, 2.2);
         } else {
-          showToast(`Boop from ${a.name}! (${p.hp} HP left)`, 1.9);
+          showToast(`Careful! (${p.hp} hearts left)`, 1.9);
         }
 
         if (p.hp <= 0) {
@@ -685,10 +677,8 @@
           p.y = def.playerStart.y;
           state.follower.x = p.x - 36;
           state.follower.y = p.y + 18;
-          state.credits = Math.max(0, state.credits - 25);
-          state.shiftCredits = Math.max(0, state.shiftCredits - 25);
           Sound.reboot();
-          showToast(REBOOT_MESSAGES[Math.floor(Math.random() * REBOOT_MESSAGES.length)], 3.2);
+          showToast(REBOOT_MESSAGES[Math.floor(Math.random() * REBOOT_MESSAGES.length)], 2.8);
         }
 
         updateHUD();
@@ -827,7 +817,7 @@
       ctx.fillText(s.name, s.x, s.y - 42);
 
       if (state.mode === "playing" && state.player.carrying && dist(state.player.x, state.player.y, s.x, s.y) < 72) {
-        drawPromptBadge(s.x, s.y + 48, isTarget ? "[E] DELIVER" : "[E] WRONG?");
+        drawPromptBadge(s.x, s.y + 48, isTarget ? "[E] DELIVER" : "[E] WRONG STOP");
       }
     }
   }
@@ -925,6 +915,7 @@
     const x = Math.round(f.x);
     const y = Math.round(f.y - bob);
 
+    // Exact same height and proportions as Anthony
     ctx.fillStyle = COLORS.shadow;
     ctx.fillRect(x - 12, Math.round(f.y) + 12, 24, 7);
 
@@ -933,14 +924,19 @@
     ctx.fillRect(x - 9, y + 6 + legShift, 7, 10);
     ctx.fillRect(x + 2, y + 6 - legShift, 7, 10);
 
-    ctx.fillStyle = "#9B7EDE";
-    ctx.fillRect(x - 12, y - 8, 24, 18);
-    ctx.fillStyle = "#F8C8DC";
-    ctx.fillRect(x - 4, y - 6, 8, 6);
+    // Pink dress (bodice + flared skirt matching Anthony's height)
+    ctx.fillStyle = "#FF8FB8";
+    ctx.fillRect(x - 12, y - 8, 24, 12);
+    ctx.fillStyle = "#FF77A8";
+    ctx.fillRect(x - 14, y + 2, 28, 9);
+    ctx.fillStyle = "#FFD1E3";
+    ctx.fillRect(x - 4, y - 6, 8, 4);
 
+    // Head (exact same coordinates as Anthony)
     ctx.fillStyle = "#E8B491";
     ctx.fillRect(x - 10, y - 24, 20, 17);
 
+    // Dark blue-black hair
     ctx.fillStyle = "#1B1E38";
     ctx.fillRect(x - 11, y - 27, 22, 8);
     ctx.fillRect(x - 11, y - 22, 4, 15);
