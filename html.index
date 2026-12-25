@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SPACE DELIVERY 🚀</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Top HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-pill title-pill">
+          <span class="dot"></span>
+          <span class="hud-label-main">SPACE DELIVERY</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-key">SHIFT</span>
+          <span id="hud-shift" class="hud-val">1/2</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-key">DELIVERED</span>
+          <span id="hud-delivered" class="hud-val">0/3</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-pill package-pill">
+          <span class="hud-key">CARGO:</span>
+          <span id="hud-cargo" class="hud-val">Empty Hands</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-pill">
+          <span class="hud-key">CREDITS</span>
+          <span id="hud-credits" class="hud-val yellow">0¢</span>
+        </div>
+        <div class="hud-pill health-pill" aria-label="Health">
+          <span id="hud-health" class="hearts">♥♥♥</span>
+        </div>
+        <button id="btn-mute" class="icon-btn" title="Mute / Unmute" aria-label="Mute or Unmute">🔊</button>
+        <button id="btn-restart" class="icon-btn" title="Restart Shift (R)" aria-label="Restart Shift">↻</button>
+      </div>
+    </header>
+
+    <!-- Main Canvas Stage -->
+    <main id="stage">
+      <canvas id="gameCanvas" width="960" height="576"></canvas>
+
+      <!-- Floating Funny Toast Message -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- Start Screen Overlay -->
+      <section id="screen-start" class="overlay">
+        <div class="panel hero-panel">
+          <div class="badge">GALACTIC EXPRESS • INTERNAL MEMO</div>
+          <h1 class="game-title">SPACE DELIVERY</h1>
+          <p class="subtitle">Two idiots. One spaceship. Extremely important packages.</p>
+
+          <div class="character-preview">
+            <div class="mini-card">
+              <div class="swatch anthony-swatch"></div>
+              <div>
+                <strong>Anthony</strong>
+                <span>Player • Blue Hoodie • Suspiciously Nice Mustache</span>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="swatch layan-swatch"></div>
+              <div>
+                <strong>Layan</strong>
+                <span>Co-Pilot • Lavender Fit • Follows Smoothly</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-strip">
+            <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+            <span><kbd>E</kbd> Pick up / Deliver</span>
+            <span><kbd>R</kbd> Restart Shift</span>
+          </div>
+
+          <button id="btn-start" class="btn btn-mint">CLOCK IN (SHIFT 1)</button>
+        </div>
+      </section>
+
+      <!-- Shift Complete Overlay -->
+      <section id="screen-shift-complete" class="overlay hidden">
+        <div class="panel">
+          <div class="badge mint-badge">SHIFT COMPLETE</div>
+          <h2 id="sc-title" class="panel-title">The Training Disaster: Survived!</h2>
+          <p id="sc-review" class="panel-review">"Delivery successful. Nobody knows how."</p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Packages</span>
+              <span id="sc-delivered" class="stat-val">3/3</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Credits</span>
+              <span id="sc-credits" class="stat-val yellow">0¢</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Alien Bonks</span>
+              <span id="sc-hits" class="stat-val pink">0</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-next-shift" class="btn btn-mint">START SHIFT 2 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Ending Overlay -->
+      <section id="screen-ending" class="overlay hidden">
+        <div class="panel">
+          <div class="badge yellow-badge">HR NOTICE • PROMOTION?</div>
+          <h2 class="panel-title">CONGRATULATIONS!</h2>
+          <p class="panel-review">
+            You are now officially Galactic Express's least-unqualified employees.
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Total Delivered</span>
+              <span id="end-delivered" class="stat-val">6/6</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Credits</span>
+              <span id="end-credits" class="stat-val yellow">0¢</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Alien Bonks</span>
+              <span id="end-hits" class="stat-val pink">0</span>
+            </div>
+          </div>
+
+          <p id="end-footnote" class="footnote"></p>
+
+          <div class="btn-row">
+            <button id="btn-replay" class="btn btn-pink">PLAY AGAIN</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls" class="touch-controls hidden" aria-label="Touch controls">
+      <div class="dpad">
+        <button class="dpad-btn up" data-dir="up" aria-label="Move Up">▲</button>
+        <div class="dpad-mid">
+          <button class="dpad-btn left" data-dir="left" aria-label="Move Left">◀</button>
+          <button class="dpad-btn down" data-dir="down" aria-label="Move Down">▼</button>
+          <button class="dpad-btn right" data-dir="right" aria-label="Move Right">▶</button>
+        </div>
+      </div>
+      <div class="touch-actions">
+        <button id="touch-e" class="action-btn mint" aria-label="Interact">E</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
