@@ -323,7 +323,7 @@ html, body {
 }
 
 .layan-swatch {
-  background: linear-gradient(135deg, #9B7EDE 50%, #F8C8DC 50%);
+  background: linear-gradient(135deg, #FF77A8 50%, #1B1E38 50%);
 }
 
 .controls-strip {
@@ -347,7 +347,8 @@ kbd {
   color: var(--yellow);
 }
 
-.stats-grid {
+.stats-grid,
+.stats-grid.two-col {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
