@@ -1,18 +1,14 @@
 /* ============================================================================
-   SPACE DELIVERY — Complete 2D Top-Down Pixel-Art Game
-   Two idiots. One spaceship. Extremely important packages.
+   SPACE DELIVERY — Wholesome Gift Edition
    ============================================================================ */
 
 (() => {
   "use strict";
 
-  // --------------------------------------------------------------------------
-  // 1. CONSTANTS & CANVAS SETUP
-  // --------------------------------------------------------------------------
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
-  const W = canvas.width;   // 960
-  const H = canvas.height;  // 576
+  const W = canvas.width;
+  const H = canvas.height;
 
   const COLORS = {
     deepPurple: "#17152F",
@@ -25,7 +21,6 @@
     shadow: "rgba(10, 8, 24, 0.45)"
   };
 
-  // DOM References
   const ui = {
     hud: document.getElementById("hud"),
     shift: document.getElementById("hud-shift"),
@@ -42,11 +37,8 @@
     scReview: document.getElementById("sc-review"),
     scDelivered: document.getElementById("sc-delivered"),
     scCredits: document.getElementById("sc-credits"),
-    scHits: document.getElementById("sc-hits"),
     endDelivered: document.getElementById("end-delivered"),
     endCredits: document.getElementById("end-credits"),
-    endHits: document.getElementById("end-hits"),
-    endFootnote: document.getElementById("end-footnote"),
     btnStart: document.getElementById("btn-start"),
     btnNextShift: document.getElementById("btn-next-shift"),
     btnReplay: document.getElementById("btn-replay"),
@@ -55,9 +47,6 @@
     touchE: document.getElementById("touch-e")
   };
 
-  // --------------------------------------------------------------------------
-  // 2. SOUND ENGINE (Web Audio API — zero external assets)
-  // --------------------------------------------------------------------------
   const Sound = {
     ctx: null,
     muted: false,
@@ -87,10 +76,7 @@
       osc.start(now);
       osc.stop(now + duration);
     },
-    click() {
-      this.init();
-      this.tone(520, 0.06, "square", 0.04, 680);
-    },
+    click() { this.init(); this.tone(520, 0.06, "square", 0.04, 680); },
     pickup() {
       this.init();
       this.tone(330, 0.08, "square", 0.05, 495);
@@ -107,10 +93,7 @@
       this.tone(220, 0.12, "sawtooth", 0.06, 150);
       setTimeout(() => this.tone(170, 0.18, "sawtooth", 0.06, 110), 110);
     },
-    hit() {
-      this.init();
-      this.tone(190, 0.18, "sawtooth", 0.08, 75);
-    },
+    hit() { this.init(); this.tone(190, 0.18, "sawtooth", 0.08, 75); },
     reboot() {
       this.init();
       this.tone(300, 0.12, "square", 0.06, 120);
@@ -118,87 +101,75 @@
     },
     win() {
       this.init();
-      const notes = [523, 659, 784, 1046];
-      notes.forEach((n, i) => {
+      [523, 659, 784, 1046].forEach((n, i) => {
         setTimeout(() => this.tone(n, 0.14, "square", 0.05), i * 100);
       });
     }
   };
 
-  // --------------------------------------------------------------------------
-  // 3. LEVEL DEFINITIONS (Easily expandable for future shifts!)
-  // --------------------------------------------------------------------------
   const WRONG_MESSAGES = [
-    "Wrong planet. Again.",
-    "The customer has filed a complaint.",
-    "Alien HR has been notified.",
-    "Check the label, you magnificent idiot.",
-    "Your employment contract is legally questionable.",
-    "Wrong station. Even the space rocks are judging you."
+    "Almost! Try the other planet.",
+    "Wrong stop, still cute.",
+    "Check the tag and try again."
   ];
 
   const REBOOT_MESSAGES = [
-    "SHIP REBOOTED! Your spaceship warranty has expired. (-25¢)",
-    "CRITICAL BONK! Respawning Anthony at the dock. (-25¢)",
-    "Systems rebooted. Layan says you owe her coffee. (-25¢)"
+    "Quick ship reboot! Back at the dock. (-25¢)",
+    "Shaking off the stardust! Back at the dock. (-25¢)"
   ];
 
   const LEVELS = [
     {
       id: 1,
-      name: "Shift 1: The Training Disaster",
-      subtitle: "Small Delivery Station",
+      name: "Shift 1: Morning Treats",
       theme: { floor: "#211E44", tileAlt: "#26224D", border: "#4A4278", planetA: "#FF77A8", planetB: "#7FC8FF" },
       playerStart: { x: 110, y: 288 },
       shipPos: { x: 56, y: 288 },
       obstacles: [
         { x: 250, y: 150, w: 68, h: 48, type: "rock" },
         { x: 560, y: 380, w: 74, h: 52, type: "crate" },
-        { x: 430, y: 250, w: 60, h: 52, type: "sign", label: "NO\nPARKING" },
+        { x: 430, y: 250, w: 60, h: 52, type: "sign", label: "GOOD\nVIBES" },
         { x: 690, y: 150, w: 64, h: 48, type: "rock" }
       ],
       packages: [
         {
-          id: "moon-rock",
-          name: "Definitely Not a Moon Rock",
-          shortName: "Moon Rock(?)",
-          color: "#7FC8FF",
-          accent: "#D9F0FF",
-          x: 205,
-          y: 120,
+          id: "warm-hug",
+          name: "Warm Hug in a Box",
+          shortName: "Warm Hug",
+          color: "#FF77A8",
+          accent: "#FFE1EC",
+          x: 205, y: 120,
           targetStation: "moon-base",
-          pickupMsg: "This package is making suspicious noises.",
-          deliveryMsg: "Moon Base accepted it. Nobody asked questions. +150¢"
+          pickupMsg: "Extra cozy and ready to deliver.",
+          deliveryMsg: "Moon Base feels much warmer now. +150¢"
         },
         {
-          id: "angry-sandwich",
-          name: "One (1) Angry Sandwich",
-          shortName: "Angry Sandwich",
+          id: "fresh-cookies",
+          name: "Warm Chocolate Cookies",
+          shortName: "Cookies",
           color: "#FFD76D",
-          accent: "#FF9F43",
-          x: 215,
-          y: 455,
+          accent: "#FFF3CC",
+          x: 215, y: 455,
           targetStation: "snack-planet",
-          pickupMsg: "The sandwich is legally considered a passenger.",
-          deliveryMsg: "Snack Planet says it tastes slightly furious. +150¢"
+          pickupMsg: "Still slightly warm from the oven.",
+          deliveryMsg: "Snack Planet loved every crumb. +150¢"
         },
         {
-          id: "black-hole",
-          name: "Unlicensed Black Hole",
-          shortName: "Black Hole",
-          color: "#B57BFF",
-          accent: "#2A154A",
-          x: 505,
-          y: 135,
+          id: "pocket-star",
+          name: "Pocket Starlight",
+          shortName: "Starlight",
+          color: "#7FC8FF",
+          accent: "#E3F4FF",
+          x: 505, y: 135,
           targetStation: "void-mall",
-          pickupMsg: "Management says this is completely safe.",
-          deliveryMsg: "Void Mall put it in the food court. +200¢"
+          pickupMsg: "Glows softly in your hands.",
+          deliveryMsg: "Void Mall is sparkling. +200¢"
         }
       ],
       stations: [
-        { id: "moon-base", name: "Moon Base", x: 825, y: 115, color: "#7FC8FF", icon: "☾" },
+        { id: "moon-base", name: "Moon Base", x: 825, y: 115, color: "#FF77A8", icon: "♥" },
         { id: "snack-planet", name: "Snack Planet", x: 825, y: 290, color: "#FFD76D", icon: "★" },
-        { id: "void-mall", name: "Void Mall", x: 825, y: 465, color: "#B57BFF", icon: "◎" }
+        { id: "void-mall", name: "Void Mall", x: 825, y: 465, color: "#7FC8FF", icon: "✦" }
       ],
       aliens: [
         { x: 350, y: 140, vx: 0, vy: 95, color: "#77E5C1", name: "Blorb" },
@@ -206,15 +177,13 @@
         { x: 460, y: 440, vx: 0, vy: -90, color: "#FFD76D", name: "Niblet" }
       ],
       reviews: [
-        "Delivery successful. Nobody knows how.",
-        "Congratulations. You did the bare minimum.",
-        "Customer only screamed twice. Record performance!"
+        "Sweet deliveries all around!",
+        "Shift 1 complete — great teamwork."
       ]
     },
     {
       id: 2,
-      name: "Shift 2: Management Made It Worse",
-      subtitle: "Asteroid Depot 4B",
+      name: "Shift 2: Cozy Detour",
       theme: { floor: "#1D2240", tileAlt: "#23294D", border: "#556099", planetA: "#FFD76D", planetB: "#77E5C1" },
       playerStart: { x: 105, y: 465 },
       shipPos: { x: 56, y: 465 },
@@ -222,52 +191,49 @@
         { x: 220, y: 260, w: 66, h: 66, type: "crate" },
         { x: 380, y: 120, w: 72, h: 50, type: "rock" },
         { x: 430, y: 340, w: 80, h: 54, type: "rock" },
-        { x: 610, y: 215, w: 62, h: 56, type: "sign", label: "WATCH\nALIENS" },
+        { x: 610, y: 215, w: 62, h: 56, type: "sign", label: "COZY\nLANE" },
         { x: 610, y: 410, w: 70, h: 50, type: "crate" },
         { x: 330, y: 455, w: 58, h: 48, type: "rock" }
       ],
       packages: [
         {
-          id: "haunted-toaster",
-          name: "Haunted Space Toaster",
-          shortName: "Haunted Toaster",
-          color: "#FF77A8",
-          accent: "#FFD1E3",
-          x: 155,
-          y: 120,
+          id: "blanket-roll",
+          name: "Soft Blanket Roll",
+          shortName: "Blanket Roll",
+          color: "#9B7EDE",
+          accent: "#EDE4FF",
+          x: 155, y: 120,
           targetStation: "cafe-nebula",
-          pickupMsg: "It whispers 'lightly toasted' in binary.",
-          deliveryMsg: "Cafe Nebula promoted it to shift manager. +200¢"
+          pickupMsg: "Maximum snuggle rating.",
+          deliveryMsg: "Cafe Nebula saved a seat for you. +200¢"
         },
         {
-          id: "tax-forms",
-          name: "Urgent Alien Tax Forms",
-          shortName: "Tax Forms",
+          id: "chess-trophy",
+          name: "Mini Chess Trophy",
+          shortName: "Chess Trophy",
           color: "#77E5C1",
-          accent: "#D9FFF2",
-          x: 525,
-          y: 110,
+          accent: "#E0FFF4",
+          x: 525, y: 110,
           targetStation: "bureau-planet",
-          pickupMsg: "Heavier than a black hole emotionally.",
-          deliveryMsg: "Bureau Planet stamped it 47 times. +200¢"
+          pickupMsg: "A tiny win for your shelf.",
+          deliveryMsg: "Bureau Planet applauded your endgame. +200¢"
         },
         {
-          id: "giant-sock",
-          name: "One (1) Missing Sock",
-          shortName: "Missing Sock",
-          color: "#7FC8FF",
-          accent: "#FFFFFF",
-          x: 530,
-          y: 475,
+          id: "match-socks",
+          name: "Matching Cozy Socks",
+          shortName: "Cozy Socks",
+          color: "#FF77A8",
+          accent: "#FFE4EE",
+          x: 530, y: 475,
           targetStation: "laundry-ring",
-          pickupMsg: "It has been through seven wormholes.",
-          deliveryMsg: "Laundry Ring cried tears of joy. +250¢"
+          pickupMsg: "Never lost, always paired.",
+          deliveryMsg: "Laundry Ring is thrilled. +250¢"
         }
       ],
       stations: [
-        { id: "cafe-nebula", name: "Cafe Nebula", x: 825, y: 115, color: "#FF77A8", icon: "♥" },
-        { id: "bureau-planet", name: "Bureau Planet", x: 825, y: 290, color: "#77E5C1", icon: "■" },
-        { id: "laundry-ring", name: "Laundry Ring", x: 825, y: 465, color: "#7FC8FF", icon: "◆" }
+        { id: "cafe-nebula", name: "Cafe Nebula", x: 825, y: 115, color: "#9B7EDE", icon: "☕" },
+        { id: "bureau-planet", name: "Bureau Planet", x: 825, y: 290, color: "#77E5C1", icon: "♛" },
+        { id: "laundry-ring", name: "Laundry Ring", x: 825, y: 465, color: "#FF77A8", icon: "♥" }
       ],
       aliens: [
         { x: 290, y: 170, vx: 130, vy: 0, color: "#FF77A8", name: "Zorp" },
@@ -276,24 +242,81 @@
         { x: 705, y: 190, vx: 0, vy: -140, color: "#B57BFF", name: "Wobble" }
       ],
       reviews: [
-        "Alien HR lost your complaint form. You win!",
-        "Zero packages were eaten by the toaster. Probably.",
-        "Management is confused, impressed, and mildly afraid."
+        "Two shifts down — one more to go!",
+        "Smooth flying, Anthony & Layan."
+      ]
+    },
+    {
+      id: 3,
+      name: "Shift 3: Final Gift Run",
+      theme: { floor: "#261B3B", tileAlt: "#2E2147", border: "#9E78D6", planetA: "#77E5C1", planetB: "#FF77A8" },
+      playerStart: { x: 110, y: 120 },
+      shipPos: { x: 56, y: 120 },
+      obstacles: [
+        { x: 240, y: 170, w: 72, h: 52, type: "rock" },
+        { x: 260, y: 375, w: 76, h: 56, type: "crate" },
+        { x: 470, y: 205, w: 66, h: 56, type: "sign", label: "HOME\nSTRETCH" },
+        { x: 530, y: 390, w: 74, h: 54, type: "rock" },
+        { x: 675, y: 130, w: 62, h: 50, type: "crate" }
+      ],
+      packages: [
+        {
+          id: "cinnamon-bun",
+          name: "Cinnamon Roll Cloud",
+          shortName: "Cinnamon Roll",
+          color: "#FFD76D",
+          accent: "#FFF7DF",
+          x: 155, y: 455,
+          targetStation: "star-nursery",
+          pickupMsg: "Smells like a Sunday morning.",
+          deliveryMsg: "Star Nursery is smiling. +250¢"
+        },
+        {
+          id: "high-five",
+          name: "One Giant High-Five",
+          shortName: "High-Five",
+          color: "#FF77A8",
+          accent: "#FFE4EE",
+          x: 410, y: 115,
+          targetStation: "comfy-outpost",
+          pickupMsg: "Aimed straight at your palm.",
+          deliveryMsg: "Comfy Outpost felt the clap. +250¢"
+        },
+        {
+          id: "love-note",
+          name: "Folded Love Note",
+          shortName: "Love Note",
+          color: "#77E5C1",
+          accent: "#E3FFF5",
+          x: 645, y: 465,
+          targetStation: "nap-sector",
+          pickupMsg: "Sealed with a tiny heart.",
+          deliveryMsg: "Special delivery complete! +300¢"
+        }
+      ],
+      stations: [
+        { id: "star-nursery", name: "Star Nursery", x: 825, y: 115, color: "#FFD76D", icon: "✦" },
+        { id: "comfy-outpost", name: "Comfy Outpost", x: 825, y: 290, color: "#FF77A8", icon: "☕" },
+        { id: "nap-sector", name: "Nap Sector", x: 825, y: 465, color: "#77E5C1", icon: "♥" }
+      ],
+      aliens: [
+        { x: 340, y: 240, vx: 155, vy: 0, color: "#77E5C1", name: "Zoom" },
+        { x: 460, y: 440, vx: 0, vy: -155, color: "#FFD76D", name: "Puff" },
+        { x: 605, y: 275, vx: -150, vy: 0, color: "#FF77A8", name: "Boop" },
+        { x: 720, y: 360, vx: 0, vy: 160, color: "#7FC8FF", name: "Orbit" }
+      ],
+      reviews: [
+        "All three shifts completed!"
       ]
     }
   ];
 
-  // --------------------------------------------------------------------------
-  // 4. GAME STATE
-  // --------------------------------------------------------------------------
   const state = {
-    mode: "start", // "start" | "playing" | "shift-complete" | "ending"
+    mode: "start",
     shiftIndex: 0,
     credits: 0,
     shiftCredits: 0,
     totalDelivered: 0,
-    totalHits: 0,
-    shiftHits: 0,
     time: 0,
     toastTimer: 0,
     interactLocked: false,
@@ -312,15 +335,12 @@
       invuln: 0, carrying: null
     },
     follower: {
-      x: 78, y: 314, r: 14,
+      x: 78, y: 314, r: 16,
       dirX: 1, dirY: 0, moving: false, anim: 0
     },
-    input: {
-      up: false, down: false, left: false, right: false
-    }
+    input: { up: false, down: false, left: false, right: false }
   };
 
-  // Generate background stars once
   for (let i = 0; i < 65; i++) {
     state.stars.push({
       x: Math.random() * W,
@@ -331,9 +351,6 @@
     });
   }
 
-  // --------------------------------------------------------------------------
-  // 5. LEVEL LOADING & RESET
-  // --------------------------------------------------------------------------
   function loadShift(index, keepTotals = true) {
     state.shiftIndex = index;
     const def = LEVELS[index];
@@ -345,12 +362,10 @@
     state.aliens = def.aliens.map(a => ({ ...a, r: 17, bob: Math.random() * 6 }));
     state.particles = [];
     state.shiftCredits = 0;
-    state.shiftHits = 0;
 
     if (!keepTotals) {
       state.credits = 0;
       state.totalDelivered = 0;
-      state.totalHits = 0;
     }
 
     const p = state.player;
@@ -399,9 +414,6 @@
     }
   }
 
-  // --------------------------------------------------------------------------
-  // 6. COLLISION HELPERS
-  // --------------------------------------------------------------------------
   const MAP_PAD = 42;
 
   function circleRectCollide(cx, cy, r, rect) {
@@ -435,17 +447,13 @@
     return Math.hypot(ax - bx, ay - by);
   }
 
-  // --------------------------------------------------------------------------
-  // 7. PACKAGE & DELIVERY INTERACTION (Press E)
-  // --------------------------------------------------------------------------
   function tryInteract() {
     if (state.mode !== "playing") return;
     const p = state.player;
 
-    // 1. If carrying a package, check delivery stations first
     if (p.carrying) {
       let nearestStation = null;
-      let nearestDist = 72; // forgiving radius
+      let nearestDist = 72;
       for (const s of state.stations) {
         const d = dist(p.x, p.y, s.x, s.y);
         if (d < nearestDist) {
@@ -462,7 +470,10 @@
           nearestStation.completed = true;
           p.carrying = null;
 
-          const reward = pkg.id === "black-hole" ? 200 : pkg.id === "giant-sock" ? 250 : 150;
+          const reward =
+            pkg.id === "love-note" ? 300 :
+            (pkg.id === "pocket-star" || pkg.id === "match-socks" || pkg.id === "cinnamon-bun" || pkg.id === "high-five") ? 250 :
+            150;
           state.credits += reward;
           state.shiftCredits += reward;
           state.totalDelivered += 1;
@@ -472,25 +483,22 @@
           showToast(pkg.deliveryMsg, 3.2);
           updateHUD();
 
-          // Check shift completion
-          const deliveredCount = state.packages.filter(item => item.delivered).length;
-          if (deliveredCount === state.packages.length) {
+          if (state.packages.every(item => item.delivered)) {
             setTimeout(completeShift, 700);
           }
           return;
         } else {
           Sound.wrong();
           const msg = WRONG_MESSAGES[Math.floor(Math.random() * WRONG_MESSAGES.length)];
-          showToast(`${nearestStation.name}: "${msg}"`, 2.8);
+          showToast(`${nearestStation.name}: "${msg}"`, 2.6);
           return;
         }
       }
     }
 
-    // 2. If not carrying, try picking up a nearby package
     if (!p.carrying) {
       let nearestPkg = null;
-      let nearestDist = 58; // forgiving pickup radius
+      let nearestDist = 58;
       for (const pkg of state.packages) {
         if (pkg.delivered || pkg.carried) continue;
         const d = dist(p.x, p.y, pkg.x, pkg.y);
@@ -507,7 +515,6 @@
         Sound.pickup();
         showToast(`${nearestPkg.name} — ${nearestPkg.pickupMsg}`, 3.0);
         updateHUD();
-        return;
       }
     }
   }
@@ -519,7 +526,6 @@
     pkg.carried = false;
     pkg.x = Math.max(MAP_PAD + 20, Math.min(W - MAP_PAD - 20, nearX + 24));
     pkg.y = Math.max(MAP_PAD + 20, Math.min(H - MAP_PAD - 20, nearY + 14));
-    // Ensure dropped package doesn't sit inside an obstacle
     for (const rect of state.obstacles) {
       if (circleRectCollide(pkg.x, pkg.y, 18, rect)) {
         pkg.x = rect.x - 24;
@@ -530,9 +536,6 @@
     updateHUD();
   }
 
-  // --------------------------------------------------------------------------
-  // 8. SHIFT COMPLETION & ENDING
-  // --------------------------------------------------------------------------
   function completeShift() {
     if (state.mode !== "playing") return;
     Sound.win();
@@ -545,23 +548,15 @@
       ui.scReview.textContent = `"${def.reviews[Math.floor(Math.random() * def.reviews.length)]}"`;
       ui.scDelivered.textContent = `${deliveredCount}/${state.packages.length}`;
       ui.scCredits.textContent = `${state.shiftCredits}¢`;
-      ui.scHits.textContent = String(state.shiftHits);
       ui.screenShiftComplete.classList.remove("hidden");
     } else {
       state.mode = "ending";
       ui.endDelivered.textContent = `${state.totalDelivered}/${LEVELS.length * 3}`;
       ui.endCredits.textContent = `${state.credits}¢`;
-      ui.endHits.textContent = String(state.totalHits);
-      ui.endFootnote.textContent = state.totalHits === 0
-        ? "Zero alien bonks! Are you even playing this right?"
-        : `Only ${state.totalHits} alien collision(s). Space insurance premiums remain high.`;
       ui.screenEnding.classList.remove("hidden");
     }
   }
 
-  // --------------------------------------------------------------------------
-  // 9. HUD UPDATE
-  // --------------------------------------------------------------------------
   function updateHUD() {
     const done = state.packages.filter(p => p.delivered).length;
     ui.shift.textContent = `${state.shiftIndex + 1}/${LEVELS.length}`;
@@ -573,20 +568,14 @@
     ui.health.textContent = full + empty;
   }
 
-  // --------------------------------------------------------------------------
-  // 10. UPDATE LOOP (Delta-Time Based)
-  // --------------------------------------------------------------------------
   function update(dt) {
     state.time += dt;
 
     if (state.toastTimer > 0) {
       state.toastTimer -= dt;
-      if (state.toastTimer <= 0) {
-        ui.toast.classList.add("hidden");
-      }
+      if (state.toastTimer <= 0) ui.toast.classList.add("hidden");
     }
 
-    // Update particles even on completion screen
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const pt = state.particles[i];
       pt.x += pt.vx * dt;
@@ -597,10 +586,8 @@
 
     if (state.mode !== "playing") return;
 
-    // --- Player Movement (Anthony) ---
     const p = state.player;
-    let mx = 0;
-    let my = 0;
+    let mx = 0, my = 0;
     if (state.input.left) mx -= 1;
     if (state.input.right) mx += 1;
     if (state.input.up) my -= 1;
@@ -608,10 +595,8 @@
 
     if (mx !== 0 || my !== 0) {
       const len = Math.hypot(mx, my);
-      mx /= len;
-      my /= len;
-      p.dirX = mx;
-      p.dirY = my;
+      mx /= len; my /= len;
+      p.dirX = mx; p.dirY = my;
       p.x += mx * p.speed * dt;
       p.y += my * p.speed * dt;
       p.moving = true;
@@ -624,7 +609,6 @@
 
     if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
 
-    // --- Follower Movement (Layan smoothly follows Anthony) ---
     const f = state.follower;
     const targetX = p.x - p.dirX * 38;
     const targetY = p.y - p.dirY * 30 + 10;
@@ -633,7 +617,6 @@
     const fDist = Math.hypot(fdx, fdy);
 
     if (fDist > 220) {
-      // Catch up smoothly if very far behind
       f.x += fdx * Math.min(1, dt * 8);
       f.y += fdy * Math.min(1, dt * 8);
       f.moving = true;
@@ -649,11 +632,9 @@
       f.moving = false;
       f.anim += dt * 2.2;
     }
-    // Keep Layan inside map bounds without ever blocking Anthony
     f.x = Math.max(MAP_PAD, Math.min(W - MAP_PAD, f.x));
     f.y = Math.max(MAP_PAD, Math.min(H - MAP_PAD, f.y));
 
-    // --- Alien AI & Collisions ---
     for (const a of state.aliens) {
       a.bob += dt * 5;
       a.x += a.vx * dt;
@@ -668,26 +649,20 @@
         a.y = Math.max(MAP_PAD + 16, Math.min(H - MAP_PAD - 16, a.y));
       }
 
-      // Bounce aliens off obstacles
       for (const rect of state.obstacles) {
         if (circleRectCollide(a.x, a.y, a.r, rect)) {
-          a.vx *= -1;
-          a.vy *= -1;
+          a.vx *= -1; a.vy *= -1;
           a.x += a.vx * dt * 2;
           a.y += a.vy * dt * 2;
         }
       }
 
-      // Check collision with Anthony
       if (p.invuln <= 0 && dist(p.x, p.y, a.x, a.y) < p.r + a.r - 3) {
         p.hp -= 1;
         p.invuln = 1.5;
-        state.totalHits += 1;
-        state.shiftHits += 1;
         spawnParticles(p.x, p.y, COLORS.pink, 14);
         Sound.hit();
 
-        // Knockback away from alien
         const kdx = p.x - a.x || 1;
         const kdy = p.y - a.y || 0;
         const klen = Math.hypot(kdx, kdy) || 1;
@@ -695,15 +670,13 @@
         p.y += (kdy / klen) * 34;
         resolveBoundsAndObstacles(p);
 
-        // Safely drop carried package
         if (p.carrying) {
           dropCarriedPackageSafely(p.x, p.y);
-          showToast(`BONK! You dropped the package! (${p.hp} HP left)`, 2.2);
+          showToast(`Oops! Dropped the package! (${p.hp} HP left)`, 2.2);
         } else {
-          showToast(`OW! ${a.name} bonked you! (${p.hp} HP left)`, 1.9);
+          showToast(`Boop from ${a.name}! (${p.hp} HP left)`, 1.9);
         }
 
-        // Handle 0 HP (Ship reboot — no endless death loop!)
         if (p.hp <= 0) {
           const def = LEVELS[state.shiftIndex];
           p.hp = p.maxHp;
@@ -723,15 +696,10 @@
     }
   }
 
-  // --------------------------------------------------------------------------
-  // 11. PIXEL-ART RENDERING
-  // --------------------------------------------------------------------------
   function drawBackground() {
-    // Deep space border
     ctx.fillStyle = "#100E24";
     ctx.fillRect(0, 0, W, H);
 
-    // Twinkling stars
     for (const s of state.stars) {
       const alpha = 0.45 + 0.55 * Math.sin(state.time * 2.5 + s.phase);
       ctx.globalAlpha = alpha;
@@ -740,13 +708,10 @@
     }
     ctx.globalAlpha = 1;
 
-    // Distant decorative planets in corners
     drawMiniPlanet(92, 72, 26, state.theme.planetA);
     drawMiniPlanet(880, 520, 22, state.theme.planetB);
 
-    // Station deck floor (tiled pixel grid)
-    const pad = 28;
-    const tile = 48;
+    const pad = 28, tile = 48;
     ctx.fillStyle = state.theme.floor;
     ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
 
@@ -759,19 +724,16 @@
       }
     }
 
-    // Deck border frame
     ctx.strokeStyle = state.theme.border;
     ctx.lineWidth = 6;
     ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
 
-    // Docking Bay lane markings
     ctx.strokeStyle = "rgba(119, 229, 193, 0.25)";
     ctx.setLineDash([10, 10]);
     ctx.lineWidth = 2;
     ctx.strokeRect(756, 52, 148, H - 104);
     ctx.setLineDash([]);
 
-    // Draw our little spaceship at docking bay
     drawSpaceship(state.shipPos.x, state.shipPos.y);
   }
 
@@ -792,7 +754,6 @@
     ctx.translate(x, y);
     ctx.fillStyle = COLORS.shadow;
     ctx.fillRect(-18, 20, 36, 10);
-    // Body
     ctx.fillStyle = COLORS.cream;
     ctx.fillRect(-18, -22, 36, 44);
     ctx.fillStyle = COLORS.lightBlue;
@@ -808,7 +769,6 @@
 
   function drawObstacles() {
     for (const o of state.obstacles) {
-      // Shadow
       ctx.fillStyle = COLORS.shadow;
       ctx.fillRect(o.x + 4, o.y + 8, o.w, o.h);
 
@@ -817,16 +777,12 @@
         ctx.fillRect(o.x, o.y, o.w, o.h);
         ctx.fillStyle = "#776EA6";
         ctx.fillRect(o.x + 6, o.y + 6, o.w - 14, o.h - 18);
-        ctx.fillStyle = "#3E385C";
-        ctx.fillRect(o.x + 12, o.y + o.h - 12, o.w - 18, 6);
       } else if (o.type === "crate") {
         ctx.fillStyle = "#8D5B4C";
         ctx.fillRect(o.x, o.y, o.w, o.h);
         ctx.strokeStyle = "#FFD76D";
         ctx.lineWidth = 3;
         ctx.strokeRect(o.x + 4, o.y + 4, o.w - 8, o.h - 8);
-        ctx.fillStyle = "#5C3A30";
-        ctx.fillRect(o.x + 8, o.y + o.h / 2 - 2, o.w - 16, 4);
       } else if (o.type === "sign") {
         ctx.fillStyle = "#4A4278";
         ctx.fillRect(o.x, o.y, o.w, o.h);
@@ -835,8 +791,7 @@
         ctx.fillStyle = COLORS.deepPurple;
         ctx.font = "bold 10px 'Courier New', monospace";
         ctx.textAlign = "center";
-        const lines = (o.label || "").split("\n");
-        lines.forEach((line, i) => {
+        (o.label || "").split("\n").forEach((line, i) => {
           ctx.fillText(line, o.x + o.w / 2, o.y + 22 + i * 13);
         });
       }
@@ -848,7 +803,6 @@
       const pulse = Math.sin(state.time * 4) * 3;
       const isTarget = state.player.carrying && state.player.carrying.targetStation === s.id;
 
-      // Highlight ring if player carries matching package
       if (isTarget) {
         ctx.strokeStyle = COLORS.mint;
         ctx.lineWidth = 4;
@@ -857,25 +811,21 @@
         ctx.stroke();
       }
 
-      // Pad base
       ctx.fillStyle = s.completed ? "#2A4D41" : "#2D2754";
       ctx.fillRect(s.x - 42, s.y - 34, 84, 68);
       ctx.strokeStyle = s.completed ? COLORS.mint : s.color;
       ctx.lineWidth = 4;
       ctx.strokeRect(s.x - 42, s.y - 34, 84, 68);
 
-      // Station icon
       ctx.fillStyle = s.completed ? COLORS.mint : s.color;
       ctx.font = "bold 24px 'Courier New', monospace";
       ctx.textAlign = "center";
       ctx.fillText(s.completed ? "✓" : s.icon, s.x, s.y + 6);
 
-      // Station Nameplate
       ctx.fillStyle = COLORS.cream;
       ctx.font = "bold 12px 'Courier New', monospace";
       ctx.fillText(s.name, s.x, s.y - 42);
 
-      // Interaction prompt
       if (state.mode === "playing" && state.player.carrying && dist(state.player.x, state.player.y, s.x, s.y) < 72) {
         drawPromptBadge(s.x, s.y + 48, isTarget ? "[E] DELIVER" : "[E] WRONG?");
       }
@@ -890,25 +840,21 @@
       ctx.fillStyle = COLORS.shadow;
       ctx.fillRect(pkg.x - 13, pkg.y + 10, 26, 7);
 
-      // Glowing halo
       ctx.strokeStyle = pkg.color;
       ctx.lineWidth = 2;
       ctx.strokeRect(pkg.x - 16, pkg.y - 16 + bob, 32, 32);
 
-      // Box
       ctx.fillStyle = pkg.color;
       ctx.fillRect(pkg.x - 13, pkg.y - 13 + bob, 26, 26);
       ctx.fillStyle = pkg.accent;
       ctx.fillRect(pkg.x - 13, pkg.y - 2 + bob, 26, 5);
       ctx.fillRect(pkg.x - 2, pkg.y - 13 + bob, 5, 26);
 
-      // Name label
       ctx.fillStyle = COLORS.cream;
       ctx.font = "bold 11px 'Courier New', monospace";
       ctx.textAlign = "center";
       ctx.fillText(pkg.shortName, pkg.x, pkg.y - 22 + bob);
 
-      // Prompt
       if (state.mode === "playing" && !state.player.carrying && dist(state.player.x, state.player.y, pkg.x, pkg.y) < 58) {
         drawPromptBadge(pkg.x, pkg.y + 30, "[E] PICK UP");
       }
@@ -930,48 +876,39 @@
 
   function drawAnthony() {
     const p = state.player;
-    // Blinking effect when invulnerable
     if (p.invuln > 0 && Math.floor(p.invuln * 14) % 2 === 0) return;
 
     const bob = p.moving ? Math.abs(Math.sin(p.anim)) * 4 : Math.sin(p.anim) * 1.5;
     const x = Math.round(p.x);
     const y = Math.round(p.y - bob);
 
-    // Shadow
     ctx.fillStyle = COLORS.shadow;
     ctx.fillRect(x - 12, Math.round(p.y) + 12, 24, 7);
 
-    // Legs
     const legShift = p.moving ? Math.sin(p.anim) * 4 : 0;
     ctx.fillStyle = "#2E3A59";
     ctx.fillRect(x - 9, y + 6 + legShift, 7, 10);
     ctx.fillRect(x + 2, y + 6 - legShift, 7, 10);
 
-    // Blue hoodie / jacket
     ctx.fillStyle = "#4B9CE2";
     ctx.fillRect(x - 12, y - 8, 24, 18);
     ctx.fillStyle = "#7FC8FF";
     ctx.fillRect(x - 8, y - 6, 6, 12);
 
-    // Head
     ctx.fillStyle = "#F7C9A9";
     ctx.fillRect(x - 10, y - 24, 20, 17);
 
-    // Short brown hair
     ctx.fillStyle = "#6B4423";
     ctx.fillRect(x - 11, y - 27, 22, 8);
     ctx.fillRect(x - 11, y - 22, 4, 6);
 
-    // Blue eyes
     ctx.fillStyle = "#2B6CB0";
     ctx.fillRect(x - 6, y - 16, 4, 4);
     ctx.fillRect(x + 2, y - 16, 4, 4);
 
-    // Small mustache
     ctx.fillStyle = "#5A381C";
     ctx.fillRect(x - 5, y - 11, 10, 3);
 
-    // Carried package above Anthony's head
     if (p.carrying) {
       const pkg = p.carrying;
       ctx.fillStyle = pkg.color;
@@ -984,40 +921,34 @@
 
   function drawLayan() {
     const f = state.follower;
-    const bob = f.moving ? Math.abs(Math.sin(f.anim)) * 3.5 : Math.sin(f.anim) * 1.5;
+    const bob = f.moving ? Math.abs(Math.sin(f.anim)) * 4 : Math.sin(f.anim) * 1.5;
     const x = Math.round(f.x);
     const y = Math.round(f.y - bob);
 
-    // Shadow
     ctx.fillStyle = COLORS.shadow;
-    ctx.fillRect(x - 11, Math.round(f.y) + 11, 22, 6);
+    ctx.fillRect(x - 12, Math.round(f.y) + 12, 24, 7);
 
-    // Legs
-    const legShift = f.moving ? Math.sin(f.anim) * 3 : 0;
+    const legShift = f.moving ? Math.sin(f.anim) * 4 : 0;
     ctx.fillStyle = "#2D1B4E";
-    ctx.fillRect(x - 8, y + 6 + legShift, 6, 9);
-    ctx.fillRect(x + 2, y + 6 - legShift, 6, 9);
+    ctx.fillRect(x - 9, y + 6 + legShift, 7, 10);
+    ctx.fillRect(x + 2, y + 6 - legShift, 7, 10);
 
-    // Lavender/purple outfit
     ctx.fillStyle = "#9B7EDE";
-    ctx.fillRect(x - 11, y - 7, 22, 17);
+    ctx.fillRect(x - 12, y - 8, 24, 18);
     ctx.fillStyle = "#F8C8DC";
-    ctx.fillRect(x - 4, y - 5, 8, 5);
+    ctx.fillRect(x - 4, y - 6, 8, 6);
 
-    // Head
     ctx.fillStyle = "#E8B491";
-    ctx.fillRect(x - 9, y - 22, 18, 16);
+    ctx.fillRect(x - 10, y - 24, 20, 17);
 
-    // Dark blue-black hair
     ctx.fillStyle = "#1B1E38";
-    ctx.fillRect(x - 11, y - 25, 22, 8);
-    ctx.fillRect(x - 11, y - 20, 4, 14);
-    ctx.fillRect(x + 7, y - 20, 4, 14);
+    ctx.fillRect(x - 11, y - 27, 22, 8);
+    ctx.fillRect(x - 11, y - 22, 4, 15);
+    ctx.fillRect(x + 7, y - 22, 4, 15);
 
-    // Cute eyes
     ctx.fillStyle = "#17152F";
-    ctx.fillRect(x - 5, y - 14, 3, 4);
-    ctx.fillRect(x + 2, y - 14, 3, 4);
+    ctx.fillRect(x - 6, y - 16, 4, 4);
+    ctx.fillRect(x + 2, y - 16, 4, 4);
   }
 
   function drawAliens() {
@@ -1029,18 +960,15 @@
       ctx.fillStyle = COLORS.shadow;
       ctx.fillRect(x - 14, Math.round(a.y) + 12, 28, 7);
 
-      // Antenna
       ctx.fillStyle = a.color;
       ctx.fillRect(x - 2, y - 24, 4, 9);
       ctx.fillStyle = COLORS.cream;
       ctx.fillRect(x - 4, y - 27, 8, 5);
 
-      // Blobby alien body
       ctx.fillStyle = a.color;
       ctx.fillRect(x - 14, y - 14, 28, 26);
       ctx.fillRect(x - 17, y - 8, 34, 16);
 
-      // Goofy eyes
       ctx.fillStyle = COLORS.cream;
       ctx.fillRect(x - 10, y - 8, 8, 8);
       ctx.fillRect(x + 2, y - 8, 8, 8);
@@ -1066,7 +994,6 @@
     drawPackages();
     drawAliens();
 
-    // Depth-sort Anthony & Layan
     if (state.follower.y < state.player.y) {
       drawLayan();
       drawAnthony();
@@ -1078,9 +1005,6 @@
     drawParticles();
   }
 
-  // --------------------------------------------------------------------------
-  // 12. INPUT HANDLING (Keyboard + Touch)
-  // --------------------------------------------------------------------------
   function setKey(code, pressed) {
     if (code === "ArrowUp" || code === "KeyW") state.input.up = pressed;
     if (code === "ArrowDown" || code === "KeyS") state.input.down = pressed;
@@ -1093,7 +1017,6 @@
       e.preventDefault();
     }
     setKey(e.code, true);
-
     if (e.code === "KeyE" && !state.interactLocked) {
       state.interactLocked = true;
       Sound.init();
@@ -1110,7 +1033,6 @@
     if (e.code === "KeyE") state.interactLocked = false;
   });
 
-  // Touch D-Pad bindings
   document.querySelectorAll(".dpad-btn").forEach(btn => {
     const dir = btn.dataset.dir;
     const on = (e) => { e.preventDefault(); Sound.init(); state.input[dir] = true; };
@@ -1122,47 +1044,18 @@
     btn.addEventListener("mouseleave", off);
   });
 
-  ui.touchE.addEventListener("touchstart", (e) => {
-    e.preventDefault();
-    Sound.init();
-    tryInteract();
-  }, { passive: false });
-  ui.touchE.addEventListener("mousedown", () => {
-    Sound.init();
-    tryInteract();
-  });
+  ui.touchE.addEventListener("touchstart", (e) => { e.preventDefault(); Sound.init(); tryInteract(); }, { passive: false });
+  ui.touchE.addEventListener("mousedown", () => { Sound.init(); tryInteract(); });
 
-  // UI Buttons
-  ui.btnStart.addEventListener("click", () => {
-    Sound.click();
-    loadShift(0, false);
-  });
-
-  ui.btnNextShift.addEventListener("click", () => {
-    Sound.click();
-    loadShift(state.shiftIndex + 1, true);
-  });
-
-  ui.btnReplay.addEventListener("click", () => {
-    Sound.click();
-    loadShift(0, false);
-  });
-
-  ui.btnRestart.addEventListener("click", () => {
-    if (state.mode === "playing") {
-      Sound.click();
-      loadShift(state.shiftIndex, true);
-    }
-  });
-
+  ui.btnStart.addEventListener("click", () => { Sound.click(); loadShift(0, false); });
+  ui.btnNextShift.addEventListener("click", () => { Sound.click(); loadShift(state.shiftIndex + 1, true); });
+  ui.btnReplay.addEventListener("click", () => { Sound.click(); loadShift(0, false); });
+  ui.btnRestart.addEventListener("click", () => { if (state.mode === "playing") { Sound.click(); loadShift(state.shiftIndex, true); } });
   ui.btnMute.addEventListener("click", () => {
     Sound.muted = !Sound.muted;
     ui.btnMute.textContent = Sound.muted ? "🔇" : "🔊";
   });
 
-  // --------------------------------------------------------------------------
-  // 13. MAIN LOOP (requestAnimationFrame)
-  // --------------------------------------------------------------------------
   let lastTime = performance.now();
   function loop(now) {
     const dt = Math.min(0.05, (now - lastTime) / 1000);
@@ -1171,6 +1064,5 @@
     render();
     requestAnimationFrame(loop);
   }
-
   requestAnimationFrame(loop);
 })();
